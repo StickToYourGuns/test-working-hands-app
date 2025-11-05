@@ -1,0 +1,78 @@
+@mixin calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+$spacing-s: 5px;
+$spacing-m: 10px;
+$spacing-l: 20px;
+
+.calendar {
+    width: 300px;
+    border: 1px solid #ccc;
+    padding: $spacing-s;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-l;
+    }
+
+    &__heading {
+        display: flex;
+        align-items: center;
+        gap: $spacing-s;
+    }
+
+    &__button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: scale .3s ease;
+        padding: $spacing-s;
+
+        &:hover {
+            scale: 1.1;
+        }
+
+        &--prev {
+            transform: rotate(-90deg);
+        }
+
+        &--next {
+            transform: rotate(90deg);
+        }
+    }
+
+    &__weekdays {
+        @include calendar-grid;
+        font-size: .8rem;
+        margin-bottom: $spacing-l;
+    }
+
+    &__days {
+        @include calendar-grid;
+    }
+
+    &__day {
+        cursor: pointer;
+        padding: $spacing-m;
+        outline: 1px solid transparent;
+        transition: outline .3s ease;
+
+        &--other-month {
+            color: #ccc;
+        }
+
+        &--selected {
+            outline: 1px solid #44BBDD;
+        }
+
+        &--today {
+            font-weight: bold;
+            background-color: #00000010;
+        }
+    }
+}
